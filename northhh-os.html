@@ -74,13 +74,15 @@ body:before{background:linear-gradient(180deg,rgba(12,10,12,.22),transparent 24%
 /* Reliable full-screen wallpaper layer and centered welcome window */
 html,body{min-height:100%;background:#17100f}
 body{position:relative;isolation:isolate;background-image:none!important}
+@keyframes wallpaperFade{from{opacity:.35}to{opacity:1}}
+body.wallpaper-changing:after{animation:wallpaperFade 1.2s ease}
 body:after{
   content:"";
   position:fixed;
   inset:0;
   z-index:-1;
   pointer-events:none;
-  background-image:url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2600&q=90");
+  background-image:var(--wallpaper-image,url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2600&q=90"));
   background-position:center center;
   background-size:cover;
   background-repeat:no-repeat;
@@ -153,7 +155,7 @@ Type 'help' to see available commands.
 <section class="window" id="win-certificates" data-window="certificates" hidden><div class="window-header"><div class="traffic"><button class="close" data-close="certificates"></button><button class="min" data-min="certificates"></button><button class="max" data-max="certificates"></button></div><span class="window-title">Certificates</span></div><div class="window-content"><div class="eyebrow">Learning & credentials</div><h1>Certificates.</h1><div class="list"><div class="list-row"><span><strong>Software Development</strong><br><span class="muted">TS Academy · 31 October 2026</span><br><a href="/ts-academy-certificate.jpg" target="_blank" rel="noreferrer">View certificate ↗</a></span><span>✧</span></div><div class="list-row"><span><strong>Introduction to Critical Infrastructure Protection</strong><br><span class="muted">OPSWAT Academy · 13 October 2026</span><br><a href="/certificate-opswat-icip.jpg" target="_blank" rel="noreferrer">View certificate ↗</a></span><span>✧</span></div><div class="list-row"><span><strong>Beatmaker Bootcamp</strong><br><span class="muted">Melodics</span><br><a href="/certificate-melodics-beatmaker-bootcamp.jpg" target="_blank" rel="noreferrer">View certificate ↗</a></span><span>✧</span></div></div></div></section>
 <section class="window" id="win-services" data-window="services" hidden><div class="window-header"><div class="traffic"><button class="close" data-close="services"></button><button class="min" data-min="services"></button><button class="max" data-max="services"></button></div><span class="window-title">Services</span></div><div class="window-content"><div class="eyebrow">Ways we can work together</div><h1>What I can help build.</h1><div class="grid"><div class="tile"><h3>Websites & web apps</h3><p>Portfolios, business sites and small products, built mobile-first and deployed on Vercel.</p></div><div class="tile"><h3>Beat licensing</h3><p>MP3 leases, premium leases, exclusive rights and custom beats.</p></div><div class="tile"><h3>Web3 marketing</h3><p>Community strategy and presence for Web3 projects on X and Discord.</p></div></div><p class="muted" style="margin-top:15px">Project scope, pricing and timelines are agreed in writing before work begins.</p><button class="action" data-app="contact">Start a conversation ↗</button></div></section>
 <section class="window" id="win-experiments" data-window="experiments" hidden><div class="window-header"><div class="traffic"><button class="close" data-close="experiments"></button><button class="min" data-min="experiments"></button><button class="max" data-max="experiments"></button></div><span class="window-title">Experiments</span></div><div class="window-content"><div class="eyebrow">The playground</div><h1>Ideas in motion.</h1><div class="grid"><div class="tile"><h3>Interactive web</h3><p>Small browser experiences, motion tests and unusual interface ideas.</p></div><div class="tile"><h3>Audio experiments</h3><p>Web Audio, beat analysis and music-led interactions.</p></div><div class="tile"><h3>Creative coding</h3><p>Testing what happens when software, sound and visual design meet.</p></div></div><button class="action" style="margin-top:16px" data-open="legacy">Open original Playground ↗</button></div></section>
-<section class="window" id="win-settings" data-window="settings" hidden><div class="window-header"><div class="traffic"><button class="close" data-close="settings"></button><button class="min" data-min="settings"></button><button class="max" data-max="settings"></button></div><span class="window-title">System Settings</span></div><div class="window-content"><div class="eyebrow">Personalise your desktop</div><h1>Settings.</h1><div class="settings-row"><span>Sunset desktop wallpaper</span><button class="switch on" id="wallSwitch" aria-label="Toggle sunset wallpaper"></button></div><div class="settings-row"><span>Reduce motion</span><button class="switch" id="motionSwitch" aria-label="Toggle reduced motion"></button></div><div class="settings-row"><span>Show welcome window on startup</span><button class="switch on" id="welcomeSwitch" aria-label="Toggle welcome window"></button></div><div class="settings-row"><span>Original portfolio & motion design</span><button class="action" data-open="legacy">Open ↗</button></div><p class="muted" style="margin-top:18px">NORTHHH OS is an experimental portfolio interface. The original portfolio remains available and unchanged.</p></div></section>
+<section class="window" id="win-settings" data-window="settings" hidden><div class="window-header"><div class="traffic"><button class="close" data-close="settings"></button><button class="min" data-min="settings"></button><button class="max" data-max="settings"></button></div><span class="window-title">System Settings</span></div><div class="window-content"><div class="eyebrow">Personalise your desktop</div><h1>Settings.</h1><div class="settings-row"><span>Auto-rotating nature wallpapers</span><button class="switch on" id="wallSwitch" aria-label="Toggle automatic wallpaper rotation"></button></div><div class="settings-row"><span>Reduce motion</span><button class="switch" id="motionSwitch" aria-label="Toggle reduced motion"></button></div><div class="settings-row"><span>Show welcome window on startup</span><button class="switch on" id="welcomeSwitch" aria-label="Toggle welcome window"></button></div><div class="settings-row"><span>Original portfolio & motion design</span><button class="action" data-open="legacy">Open ↗</button></div><p class="muted" style="margin-top:18px">NORTHHH OS is an experimental portfolio interface. The original portfolio remains available and unchanged.</p></div></section>
 <section class="window" id="win-legacy" data-window="legacy" hidden><div class="window-header"><div class="traffic"><button class="close" data-close="legacy"></button><button class="min" data-min="legacy"></button><button class="max" data-max="legacy"></button></div><span class="window-title">Original Northhh Portfolio · Motion archive</span></div><div class="window-content" style="padding:0;overflow:hidden"><iframe title="Original Northhh portfolio" src="/" style="width:100%;height:100%;border:0;background:#080b12"></iframe></div></section>
 <script>
 (function(){
@@ -174,7 +176,31 @@ document.getElementById("termForm").addEventListener("submit",e=>{e.preventDefau
 const chat=document.getElementById("chatLog");function answer(q){const s=q.toLowerCase();if(/klave|marketplace|nero/.test(s))return"KLAVE is Northhh's human-made beat marketplace, with producer discovery, subscriptions, payments and NERO AI. Visit klave.vercel.app.";if(/project|built|work/.test(s))return"Projects include KLAVE, BrainRush, a digital banking backend, Beat Lab, Compat, pages of you & i., and Street Heat.";if(/music|beat|producer/.test(s))return"Northhh also produces music as Beats by Northhh. Open Music Studio for music links.";if(/service|hire|build/.test(s))return"Services include websites and web apps, beat licensing, and Web3 marketing. Open Services or Contact to discuss a project.";if(/contact|email|reach/.test(s))return"Use the Contact app to find Northhh's public channels. The email in this preview is a placeholder and should be verified.";if(/who|northhh|about/.test(s))return"Northhh is Benedict Patrick, a full-stack developer, product builder and beatmaker based in West Africa.";return"I can help with questions about Northhh, projects, KLAVE, music, services or contact. This is a local scripted preview, not a live AI model."}
 document.getElementById("chatForm").addEventListener("submit",e=>{e.preventDefault();const i=document.getElementById("chatInput"),q=i.value.trim();if(!q)return;const u=document.createElement("div");u.className="bubble user";u.textContent=q;chat.appendChild(u);const a=document.createElement("div");a.className="bubble";a.textContent=answer(q);chat.appendChild(a);i.value="";chat.scrollTop=chat.scrollHeight});
 function toggle(id,fn){const b=document.getElementById(id);b.addEventListener("click",()=>{b.classList.toggle("on");fn(b.classList.contains("on"))})}
-toggle("wallSwitch",on=>{document.body.style.background=on?'#17100f url("https://unsplash.com/photos/eelfYGI5aKY/download?force=true") center center / cover no-repeat fixed':"linear-gradient(135deg,#211817,#3b2922 55%,#120e0d)"});
+const wallpapers = [
+ "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2600&q=90",
+ "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2600&q=90",
+ "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2600&q=90",
+ "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=2600&q=90",
+ "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=2600&q=90"
+];
+let wallpaperIndex = 0, wallpaperTimer = null;
+function showNextWallpaper() {
+ wallpaperIndex = (wallpaperIndex + 1) % wallpapers.length;
+ document.body.style.setProperty("--wallpaper-image", 'url("' + wallpapers[wallpaperIndex] + '")');
+ document.body.classList.remove("wallpaper-changing");
+ void document.body.offsetWidth;
+ document.body.classList.add("wallpaper-changing");
+}
+function startWallpaperRotation() {
+ if (!wallpaperTimer) wallpaperTimer = setInterval(showNextWallpaper, 45000);
+}
+function stopWallpaperRotation() {
+ clearInterval(wallpaperTimer);
+ wallpaperTimer = null;
+}
+document.body.style.setProperty("--wallpaper-image", 'url("' + wallpapers[0] + '")');
+startWallpaperRotation();
+toggle("wallSwitch", on => { if (on) startWallpaperRotation(); else stopWallpaperRotation(); });
 toggle("motionSwitch",on=>{document.body.classList.toggle("reduce-motion",on);document.getElementById("motionStyle")?.remove();if(on){const st=document.createElement("style");st.id="motionStyle";st.textContent="*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}";document.head.appendChild(st)}});
 toggle("welcomeSwitch",on=>toast(on?"Welcome window enabled":"Welcome window disabled"));
 document.querySelectorAll("[data-app]").forEach(b=>{if(b.classList.contains("dock-btn"))b.addEventListener("click",()=>open(b.dataset.app))});
