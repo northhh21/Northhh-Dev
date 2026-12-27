@@ -46,6 +46,30 @@ body:before{background:linear-gradient(180deg,rgba(12,10,12,.22),transparent 24%
 .chat-form input{background:rgba(0,0,0,.28)}
 .toast{background:rgba(35,27,25,.9);color:#fff7ef}
 @media(max-width:650px){.menubar{height:30px;padding:0 10px}.menu-left,.menu-right{gap:9px}.desktop{inset:30px 0 78px;padding:12px;gap:8px}.dock{gap:5px;padding:6px}.dock-btn{width:39px;height:39px;font-size:19px}.window{border-radius:13px}.window-header{height:40px}.window-content{height:calc(100% - 40px)}}
+
+/* Mobile viewport fit: wallpaper + About window */
+@media(max-width:650px){
+  body{
+    min-height:100dvh;
+    background-attachment:scroll!important;
+    background-position:center center!important;
+    background-size:cover!important;
+  }
+  #win-about{
+    top:50%;
+    height:calc(100dvh - 112px);
+    max-height:calc(100dvh - 112px);
+    width:calc(100vw - 16px);
+    transform:translate(-50%,-50%);
+  }
+  #win-about .window-content{
+    height:calc(100% - 40px);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+}
+
 </style>
 </head>
 <body>
