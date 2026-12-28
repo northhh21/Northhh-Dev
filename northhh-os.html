@@ -74,11 +74,13 @@ body:before{background:linear-gradient(180deg,rgba(12,10,12,.22),transparent 24%
 
 
 /* Reliable full-screen wallpaper layer and centered welcome window */
-html,body{min-height:100%;background:#17100f}
-body{position:relative;isolation:isolate;background-image:none!important}
+/* Full-viewport wallpaper belongs to the root viewport, not the body box.
+   This prevents mobile browsers from painting it only across the body's layout width. */
+html{min-height:100%;background:#17100f}
+body{min-height:100%;background:transparent!important;isolation:auto!important}
 @keyframes wallpaperFade{from{opacity:.35}to{opacity:1}}
 body.wallpaper-changing:after{animation:wallpaperFade 1.2s ease}
-body:after{
+html:before{
   content:"";
   position:fixed;
   inset:0;
