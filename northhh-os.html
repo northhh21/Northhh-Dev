@@ -79,7 +79,7 @@ body:before{background:linear-gradient(180deg,rgba(12,10,12,.22),transparent 24%
 html{min-height:100%;background:#17100f}
 body{min-height:100%;background:transparent!important;isolation:auto!important}
 @keyframes wallpaperFade{from{opacity:.35}to{opacity:1}}
-body.wallpaper-changing:after{animation:wallpaperFade 1.2s ease}
+html.wallpaper-changing:before{animation:wallpaperFade 1.2s ease}
 html:before{
   content:"";
   position:fixed;
@@ -479,10 +479,10 @@ const wallpapers = [
 let wallpaperIndex = 0, wallpaperTimer = null;
 function showNextWallpaper() {
  wallpaperIndex = (wallpaperIndex + 1) % wallpapers.length;
- document.body.style.setProperty("--wallpaper-image", 'url("' + wallpapers[wallpaperIndex] + '")');
- document.body.classList.remove("wallpaper-changing");
+ document.documentElement.style.setProperty("--wallpaper-image", 'url("' + wallpapers[wallpaperIndex] + '")');
+ document.documentElement.classList.remove("wallpaper-changing");
  void document.body.offsetWidth;
- document.body.classList.add("wallpaper-changing");
+ document.documentElement.classList.add("wallpaper-changing");
 }
 function startWallpaperRotation() {
  if (!wallpaperTimer) wallpaperTimer = setInterval(showNextWallpaper, 45000);
@@ -491,7 +491,7 @@ function stopWallpaperRotation() {
  clearInterval(wallpaperTimer);
  wallpaperTimer = null;
 }
-document.body.style.setProperty("--wallpaper-image", 'url("' + wallpapers[0] + '")');
+document.documentElement.style.setProperty("--wallpaper-image", 'url("' + wallpapers[0] + '")');
 startWallpaperRotation();
 toggle("wallSwitch", on => { if (on) startWallpaperRotation(); else stopWallpaperRotation(); });
 toggle("motionSwitch",on=>{document.body.classList.toggle("reduce-motion",on);document.getElementById("motionStyle")?.remove();if(on){const st=document.createElement("style");st.id="motionStyle";st.textContent="*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}";document.head.appendChild(st)}});
