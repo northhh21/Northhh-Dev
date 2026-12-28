@@ -292,7 +292,116 @@ body:after{
   #win-home .window-content { max-height:calc(100dvh - 132px); }
   .dock-wrap { bottom:4px; }
 }
-\n</style>
+\n
+/* Phone and compact-tablet viewport correction */
+@media (max-width:850px) {
+  html, body {
+    width:100%;
+    min-width:0;
+    max-width:100%;
+    height:100%;
+    min-height:100%;
+    overflow:hidden;
+    overscroll-behavior:none;
+  }
+  body:after {
+    position:fixed;
+    inset:0;
+    width:100vw;
+    height:100dvh;
+    background-position:center center;
+    background-size:cover;
+  }
+  .menubar { height:32px; padding:0 10px; }
+  .menu-left,.menu-right { gap:8px; }
+  .desktop {
+    position:fixed;
+    inset:32px 0 72px;
+    width:100%;
+    padding:12px 8px;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-auto-rows:76px;
+    align-content:start;
+    justify-items:center;
+    gap:8px 4px;
+    overflow:auto;
+  }
+  .desktop-icon { width:100%; max-width:88px; min-height:70px; padding:5px 2px; gap:5px; }
+  .desktop-icon span:last-child { max-width:100%; font-size:10px; text-align:center; overflow-wrap:anywhere; }
+  .app-icon { width:44px; height:44px; border-radius:12px; font-size:22px; }
+  .dock-wrap {
+    position:fixed;
+    left:50%;
+    bottom:max(7px,env(safe-area-inset-bottom));
+    width:max-content;
+    max-width:calc(100vw - 14px);
+    transform:translateX(-50%);
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .dock-wrap::-webkit-scrollbar { display:none; }
+  .dock { width:max-content; max-width:none; gap:5px; padding:6px 7px 8px; }
+  .dock-btn { flex:0 0 38px; width:38px; height:38px; font-size:18px; }
+  .window {
+    position:fixed!important;
+    left:7px!important;
+    right:7px!important;
+    top:39px!important;
+    bottom:70px!important;
+    width:auto!important;
+    height:auto!important;
+    min-width:0!important;
+    min-height:0!important;
+    max-width:none!important;
+    max-height:none!important;
+    transform:none!important;
+    resize:none!important;
+    overflow:hidden;
+  }
+  .window.maximized { inset:36px 5px 68px!important; }
+  .window-header { height:42px; min-height:42px; padding:0 11px; cursor:default; }
+  .window-content {
+    height:calc(100% - 42px)!important;
+    min-height:0;
+    padding:15px;
+    overflow-x:hidden;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+  .window-content h1 { font-size:clamp(25px,6vw,34px); line-height:1.08; }
+  .grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr)); gap:9px; }
+  .tile { min-width:0; padding:13px; }
+  .tile a,.text-link { overflow-wrap:anywhere; }
+  .hero-card { padding:17px; }
+  #win-home {
+    left:50%!important;
+    right:auto!important;
+    top:50%!important;
+    bottom:auto!important;
+    width:calc(100vw - 24px)!important;
+    max-width:520px!important;
+    height:auto!important;
+    max-height:calc(100dvh - 112px)!important;
+    transform:translate(-50%,-50%)!important;
+  }
+  #win-home .window-content {
+    height:auto!important;
+    max-height:calc(100dvh - 154px);
+    overflow-y:auto;
+  }
+  #win-legacy .window-content { padding:0; }
+  #win-legacy iframe { min-height:100%; }
+  .toast { top:40px; max-width:calc(100vw - 28px); }
+}
+@media (max-width:400px) {
+  .dock { gap:4px; padding:5px 6px 7px; }
+  .dock-btn { flex-basis:35px; width:35px; height:35px; }
+  .window-content { padding:12px; }
+}
+
+</style>
 </head>
 <body>
 <header class="menubar"><div class="menu-left"><span class="brand-mini"></span><span class="menu-item menu-strong">Finder</span><span class="menu-item hide-mobile">File</span><span class="menu-item hide-mobile">Edit</span><span class="menu-item hide-mobile">View</span><span class="menu-item hide-mobile">Go</span><span class="menu-item hide-mobile">Window</span><span class="menu-item hide-mobile">Help</span><span class="menu-item hide-mobile" id="activeApp">Desktop</span></div><div class="menu-right"><span class="menu-item hide-mobile">⌁</span><span class="menu-item hide-mobile">◖</span><span class="menu-item">◉</span><span class="menu-item" id="clock">--:--</span></div></header>
