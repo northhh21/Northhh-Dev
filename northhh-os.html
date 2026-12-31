@@ -123,6 +123,9 @@ html:before{
   .settings-row .switch,.settings-row .action { flex:0 0 auto; }
   .contact-grid .tile { overflow-wrap:anywhere; }
   #win-home { left:50%!important; right:auto!important; top:50%!important; bottom:auto!important; width:calc(100vw - 24px)!important; max-width:520px!important; height:auto!important; max-height:calc(100dvh - 112px)!important; transform:translate(-50%,-50%)!important; }
+  /* Allow the welcome window's close button to hide it on mobile. */
+  #win-home[hidden] { display:none!important; }
+
   #win-home .window-content { height:auto!important; max-height:calc(100dvh - 154px); overflow-y:auto; }
   #win-legacy .window-content { padding:0; }
   #win-legacy iframe { min-height:100%; }
