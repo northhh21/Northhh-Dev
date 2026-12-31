@@ -303,6 +303,44 @@ html:before{
 
 /* The welcome window must respect its hidden state at every viewport size. */
 #win-home[hidden] { display:none!important; }
+
+/* Projects app: featured flagship + refined project cards */
+#win-projects .projects-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:18px}
+#win-projects .projects-count{flex:0 0 auto;padding:7px 10px;border:1px solid var(--line);border-radius:99px;background:#ffffff0a;color:#f5d7bd;font-size:10px;letter-spacing:.08em}
+#win-projects .projects-grid{align-items:stretch;gap:13px}
+#win-projects .project-card{position:relative;min-height:178px;padding:17px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(20,14,13,.25));transition:transform .2s ease,border-color .2s ease,background .2s ease}
+#win-projects .project-card:hover{transform:translateY(-3px);border-color:rgba(255,208,166,.42);background:linear-gradient(145deg,rgba(255,208,166,.10),rgba(20,14,13,.30))}
+#win-projects .project-card h3{font-size:18px;letter-spacing:-.035em}
+#win-projects .project-card p{font-size:12px;line-height:1.65}
+#win-projects .project-card .tag{font-size:9px;letter-spacing:.12em}
+#win-projects .featured-project{grid-column:1/-1;min-height:0;padding:21px;border-color:rgba(255,190,130,.35);background:radial-gradient(ellipse at 90% 10%,rgba(191,112,68,.24),transparent 48%),linear-gradient(125deg,rgba(76,43,33,.72),rgba(20,14,13,.78))}
+#win-projects .featured-project-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#win-projects .featured-mark{font-size:9px;letter-spacing:.12em;color:#ffe0c3;border:1px solid rgba(255,224,195,.24);border-radius:99px;padding:6px 9px}
+#win-projects .featured-project-body{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px;margin-top:18px}
+#win-projects .featured-project h3{font-size:clamp(28px,4vw,38px);margin:0 0 8px}
+#win-projects .featured-project p{max-width:620px;font-size:13px;line-height:1.7}
+#win-projects .featured-stack{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+#win-projects .featured-stack span{font-size:10px;color:#ffe0c3;padding:6px 9px;border-radius:99px;border:1px solid rgba(255,224,195,.18);background:#ffffff09}
+#win-projects .featured-actions{display:flex;flex-direction:column;align-items:stretch;gap:9px;min-width:145px}
+#win-projects .featured-actions a{display:flex;justify-content:center;align-items:center;gap:9px;text-decoration:none;font-size:11px;padding:10px 13px;border-radius:9px}
+#win-projects .project-live{background:#f1c29b;color:#271710!important;font-weight:800}
+#win-projects .project-live:hover{background:#ffdab9}
+#win-projects .project-source{border:1px solid rgba(255,224,195,.25);color:#ffe0c3}
+#win-projects .project-source:hover{background:#ffffff12}
+#win-projects .project-card:not(.featured-project) a{font-size:11px;font-weight:700}
+#win-projects .project-card:not(.featured-project) a:first-of-type{margin-top:5px}
+@media(max-width:850px){
+ #win-projects .projects-intro{align-items:flex-start;flex-direction:column;gap:8px}
+ #win-projects .featured-project{padding:15px}
+ #win-projects .featured-project-body{grid-template-columns:minmax(0,1fr);gap:15px;margin-top:14px}
+ #win-projects .featured-actions{display:grid;grid-template-columns:1fr 1fr;min-width:0}
+ #win-projects .project-card{min-height:0}
+}
+@media(max-width:420px){
+ #win-projects .featured-mark{font-size:8px;padding:5px 7px}
+ #win-projects .featured-actions a{padding:10px 8px;font-size:10px}
+}
+
 </style>
 </head>
 <body>
@@ -328,7 +366,7 @@ html:before{
 <div class="window-header"><div class="traffic"><button class="close" data-close="home" aria-label="Close"></button><button class="min" data-min="home" aria-label="Minimize"></button><button class="max" data-max="home" aria-label="Maximize"></button></div><span class="window-title">Welcome to NORTHHH OS</span></div>
 <div class="window-content"><div class="hero-card"><div class="eyebrow">Personal workspace · v1.0</div><h1>Welcome to my world.</h1><p class="muted">I'm Northhh — full-stack developer, product builder and beatmaker. Explore the desktop, open an app, and see what I've been building.</p><div class="pill-row"><span class="pill">Full-stack development</span><span class="pill">Product building</span><span class="pill">Music production</span></div><div class="intro-guide" aria-label="Animated tutorial showing how to close the welcome window"><div class="intro-guide-head"><span>Quick tour</span><span>How to enter the desktop</span></div><div class="intro-stage" aria-hidden="true"><div class="intro-desktop-icons"><i></i><i></i><i></i></div><div class="intro-mini-window"><div class="intro-mini-bar"><span class="intro-mini-dot"></span></div><div class="intro-mini-lines"><i></i><i></i></div></div><span class="intro-pointer">↖</span></div><p class="intro-caption"><strong>Tap the red × in the top-left corner.</strong><small>The welcome panel closes and your desktop is ready to explore.</small></p></div><p class="mobile-hint">Tip: tap an app icon or use the dock to explore.</p></div></div></section>
 <section class="window" id="win-projects" data-window="projects" hidden><div class="window-header"><div class="traffic"><button class="close" data-close="projects"></button><button class="min" data-min="projects"></button><button class="max" data-max="projects"></button></div><span class="window-title">Projects</span></div><div class="window-content"><div class="eyebrow">Selected work · 07 projects</div><h1>Things I've built.</h1><p class="muted">A selection of products, experiments and client work.</p><div class="grid">
-<article class="tile project-card"><span class="tag">AI MARKETPLACE · FIREBASE</span><h3>KLAVE</h3><p>Solo-built human-made beat marketplace pairing producer discovery, subscriptions and payments with NERO, an AI assistant for finding the right sound.</p><a href="https://klave.vercel.app" target="_blank" rel="noreferrer">Explore project ↗</a> · <a href="https://github.com/beatsbynorth21/KLAVE" target="_blank" rel="noreferrer">Source ↗</a></article>
+<article class="tile project-card featured-project"><div class="featured-project-top"><span class="tag">FLAGSHIP PROJECT · AI MARKETPLACE</span><span class="featured-mark">NORTHHH ORIGINAL</span></div><div class="featured-project-body"><div><h3>KLAVE</h3><p>Building a better way for artists to discover and license beats. KLAVE brings producers and artists together through a human-made beat marketplace, with NERO AI helping artists find the right sound.</p><div class="featured-stack"><span>AI discovery</span><span>Beat licensing</span><span>Firebase</span><span>Payments</span></div></div><div class="featured-actions"><a class="project-live" href="https://klave.vercel.app" target="_blank" rel="noreferrer">Explore KLAVE <span>↗</span></a><a class="project-source" href="https://github.com/beatsbynorth21/KLAVE" target="_blank" rel="noreferrer">View source code</a></div></div></article>
 <article class="tile project-card"><span class="tag">MERN · JWT AUTH · FULL-STACK</span><h3>BrainRush: Quiz Platform</h3><p>Create and publish quizzes, take assessments, get scored instantly and track attempt history. Built as the TS Academy capstone.</p><a href="https://ts-academy-quiz-platform.vercel.app" target="_blank" rel="noreferrer">Live app ↗</a> · <a href="https://github.com/beatsbynorth21/ts-academy-quiz-platform" target="_blank" rel="noreferrer">Source ↗</a></article>
 <article class="tile project-card"><span class="tag">NIBSS API · SERVERLESS</span><h3>Digital Banking Backend</h3><p>Solo NIBSS API integration for BVN/NIN onboarding, account creation, name enquiry, transfers, balance checks and transaction history.</p><a href="https://tsa-banking.vercel.app" target="_blank" rel="noreferrer">Live app ↗</a> · <a href="https://github.com/beatsbynorth21/TSA-Banking" target="_blank" rel="noreferrer">Source ↗</a></article>
 <article class="tile project-card"><span class="tag">AUDIO ANALYSIS · WEB AUDIO API</span><h3>Beat Lab</h3><p>Client-side BPM and musical-key detection using Web Audio API analysis — no uploads and no backend.</p><a href="https://beats-lab.vercel.app/" target="_blank" rel="noreferrer">Live app ↗</a> · <a href="https://github.com/beatsbynorth21/Beats-Lab" target="_blank" rel="noreferrer">Source ↗</a></article>
