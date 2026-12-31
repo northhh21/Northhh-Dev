@@ -198,7 +198,105 @@ html:before{
   .window-header { padding-left:9px; padding-right:9px; }
 }
 
-</style>
+
+/* Final phone app-window sizing: use the visible WebView viewport and let each
+   app header stay fixed while its own content scrolls inside the window. */
+@media (max-width:850px) {
+  html, body {
+    height:var(--os-visible-height, 100dvh)!important;
+    min-height:0!important;
+    max-height:var(--os-visible-height, 100dvh)!important;
+  }
+  .desktop {
+    top:32px!important;
+    bottom:calc(60px + env(safe-area-inset-bottom))!important;
+    height:auto!important;
+    max-height:none!important;
+  }
+  .window,
+  .window.maximized {
+    position:fixed!important;
+    top:40px!important;
+    right:6px!important;
+    bottom:calc(61px + env(safe-area-inset-bottom))!important;
+    left:6px!important;
+    width:auto!important;
+    height:auto!important;
+    min-width:0!important;
+    min-height:0!important;
+    max-width:none!important;
+    max-height:none!important;
+    display:flex!important;
+    flex-direction:column!important;
+    transform:none!important;
+    overflow:hidden!important;
+  }
+  .window[hidden] { display:none!important; }
+  .window-header {
+    flex:0 0 42px!important;
+    height:42px!important;
+    min-height:42px!important;
+  }
+  .window-content {
+    flex:1 1 0!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    padding:12px!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+  .window-content > *,
+  .window-content .grid,
+  .window-content .tile,
+  .window-content .hero-card,
+  .window-content .project-card,
+  .window-content .music-panel,
+  .window-content .contact-grid {
+    min-width:0!important;
+    max-width:100%!important;
+  }
+  .window-content .grid {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  .window-content img,
+  .window-content video,
+  .window-content iframe {
+    width:auto;
+    max-width:100%!important;
+    height:auto;
+  }
+  .terminal { min-height:0!important; }
+  #win-assistant .window-content { display:flex; flex-direction:column; }
+  #win-assistant .chat-log { flex:1 1 auto; min-height:0; }
+  #win-assistant .chat-form { flex:0 0 auto; }
+  #win-home {
+    display:block!important;
+    top:50%!important;
+    bottom:auto!important;
+    left:50%!important;
+    right:auto!important;
+    width:calc(100vw - 24px)!important;
+    height:auto!important;
+    max-height:calc(var(--os-visible-height, 100dvh) - 112px)!important;
+    transform:translate(-50%,-50%)!important;
+  }
+  #win-home .window-content {
+    display:block!important;
+    flex:none!important;
+    height:auto!important;
+    max-height:calc(var(--os-visible-height, 100dvh) - 154px)!important;
+  }
+}
+@media (max-width:420px) {
+  .window-content { padding:10px!important; }
+  .window-content h1 { font-size:clamp(23px,6vw,29px)!important; }
+  .window-content .tile { padding:11px!important; }
+}
+\n</style>
 </head>
 <body>
 <header class="menubar"><div class="menu-left"><span class="brand-mini"></span><span class="menu-item menu-strong">Finder</span><span class="menu-item hide-mobile">File</span><span class="menu-item hide-mobile">Edit</span><span class="menu-item hide-mobile">View</span><span class="menu-item hide-mobile">Go</span><span class="menu-item hide-mobile">Window</span><span class="menu-item hide-mobile">Help</span><span class="menu-item hide-mobile" id="activeApp">Desktop</span></div><div class="menu-right"><span class="menu-item hide-mobile">⌁</span><span class="menu-item hide-mobile">◖</span><span class="menu-item">◉</span><span class="menu-item" id="clock">--:--</span></div></header>
@@ -292,7 +390,14 @@ toggle("wallSwitch", on => { if (on) startWallpaperRotation(); else stopWallpape
 toggle("motionSwitch",on=>{document.body.classList.toggle("reduce-motion",on);document.getElementById("motionStyle")?.remove();if(on){const st=document.createElement("style");st.id="motionStyle";st.textContent="*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}";document.head.appendChild(st)}});
 toggle("welcomeSwitch",on=>toast(on?"Welcome window enabled":"Welcome window disabled"));
 document.querySelectorAll("[data-app]").forEach(b=>{if(b.classList.contains("dock-btn"))b.addEventListener("click",()=>open(b.dataset.app))});
-if(innerWidth<650){document.querySelectorAll(".window").forEach(w=>{if(w.dataset.window!=="home")w.style.top="48%"})}
+// Keep app windows fitted to the actually visible viewport in Android WebViews.
+function syncVisibleViewport(){
+ const height = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+ document.documentElement.style.setProperty("--os-visible-height", height + "px");
+}
+syncVisibleViewport();
+window.addEventListener("resize", syncVisibleViewport, {passive:true});
+if(window.visualViewport) window.visualViewport.addEventListener("resize", syncVisibleViewport, {passive:true});
 })();
 </script>
 </body>
